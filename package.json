@@ -1,0 +1,21 @@
+{
+  "name": "agent-lab-pilot",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:api": "npm run build -w @agent-lab/contracts && npm run dev -w @agent-lab/api",
+    "dev:web": "npm run build -w @agent-lab/contracts && npm run dev -w @agent-lab/web",
+    "build": "npm run build -w @agent-lab/contracts && npm run build -w @agent-lab/api && npm run build -w @agent-lab/web",
+    "test": "npm run build -w @agent-lab/contracts && npm run build -w @agent-lab/api && npm run test -w @agent-lab/contracts && npm run test -w @agent-lab/api"
+  },
+  "devDependencies": {
+    "typescript": "5.6.3"
+  }
+}
