@@ -36,3 +36,13 @@ button:disabled,fieldset:disabled{opacity:.65;cursor:not-allowed}
 .quote-footer{text-align:center;font-size:12px;margin:28px 0 0}
 @media(max-width:650px){.quote-shell{padding:24px 16px}.quote-header{flex-direction:column;margin-bottom:24px}.service-grid,.quote-grid{grid-template-columns:1fr}.service-card,.quote-panel{padding:18px}.service-card strong{font-size:24px}.health-indicator{white-space:normal}}
 @media(max-width:350px){.quote-fields{grid-template-columns:1fr}}
+
+/* Visible focus and field errors communicate state without relying on color alone. */
+.quote-shell :is(button,input,select):focus-visible{outline:3px solid #164a80;outline-offset:3px}
+.quote-panel :is(input,select)[aria-invalid="true"]{border:2px solid #9c2020}
+.field-hint{display:block;font-size:12px;line-height:1.5;color:#526174;margin-top:6px}
+.field-error{color:#9c2020;font-size:13px;font-weight:600;line-height:1.5;margin:6px 0 0}
+.quote-success{color:#166534;font-size:14px;line-height:1.5;margin:0 0 8px}
+.quote-error p{margin:0 0 8px}
+.quote-error .retry-button{margin-left:0}
+@media(forced-colors:active){.quote-shell :is(button,input,select):focus-visible{outline:3px solid Highlight}.service-card.selected{border:2px solid Highlight}}

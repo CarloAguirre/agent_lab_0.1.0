@@ -1,4 +1,4 @@
-import {SERVICE_TYPES,isServiceType,type Service,type QuoteRequest,type QuoteResponse} from '@agent-lab/contracts';
+import {SERVICE_TYPES,isServiceType,isQuoteRequest,type Service,type QuoteRequest,type QuoteResponse} from '@agent-lab/contracts';
 
 function record(value:unknown):value is Record<string,unknown>{
   return typeof value==='object' && value!==null && !Array.isArray(value);
@@ -18,7 +18,7 @@ async function readJson(response:Response, fallback:string):Promise<unknown>{
     const error:unknown=await response.json().catch(()=>null);
     throw new Error(record(error)&&typeof error.message==='string'?error.message:fallback);
   }
-  return response.json();
+  try{return await response.json()}catch{throw new Error('La API devolvió una respuesta no válida.');}
 }
 
 export async function fetchServices(signal?:AbortSignal):Promise<Service[]>{
@@ -31,6 +31,7 @@ export async function fetchServices(signal?:AbortSignal):Promise<Service[]>{
 }
 
 export async function previewQuote(input:QuoteRequest,signal?:AbortSignal):Promise<QuoteResponse>{
+  if(!isQuoteRequest(input))throw new Error('Revisa los datos de la cotización.');
   const data=await readJson(await fetch('/api/quotes/preview',{
     method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input),signal
   }),'No fue posible calcular la cotización.');
